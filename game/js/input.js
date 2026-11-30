@@ -41,6 +41,11 @@ const previous = {
   p2: createState()
 };
 
+const latched = {
+  p1: createState(),
+  p2: createState()
+};
+
 const heldKeys = new Set();
 let initialized = false;
 
@@ -76,9 +81,13 @@ function onKeyDown(event) {
   if (!bindings) {
     return;
   }
+  const wasHeld = heldKeys.has(event.code);
   heldKeys.add(event.code);
   for (const binding of bindings) {
     players[binding.player][binding.action] = true;
+    if (!wasHeld) {
+      latched[binding.player][binding.action] = true;
+    }
   }
 }
 
@@ -101,6 +110,7 @@ function releaseAll() {
   for (const playerName of ["p1", "p2"]) {
     for (const action of ACTIONS) {
       players[playerName][action] = false;
+      latched[playerName][action] = false;
     }
   }
 }
@@ -137,13 +147,14 @@ function pressed(player, action) {
   if (!playerName || !ACTIONS.includes(action)) {
     return false;
   }
-  return players[playerName][action] && !previous[playerName][action];
+  return !!previous[playerName][action];
 }
 
 function snapshot() {
   for (const playerName of ["p1", "p2"]) {
     for (const action of ACTIONS) {
-      previous[playerName][action] = players[playerName][action];
+      previous[playerName][action] = latched[playerName][action];
+      latched[playerName][action] = false;
     }
   }
 }

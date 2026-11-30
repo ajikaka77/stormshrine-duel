@@ -1,0 +1,53 @@
+/* style.css: dark full-page layout, scaled arena canvas, and control legend. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #06070a;
+  color: #7f8798;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.shell {
+  width: min(96vw, calc((100vh - 64px) * 16 / 9));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+#arena {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000000;
+  image-rendering: auto;
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 1px rgba(110, 140, 190, 0.16),
+    0 0 28px 4px rgba(80, 120, 220, 0.16),
+    0 0 70px 14px rgba(50, 70, 140, 0.1);
+}
+
+.shell::after {
+  content: "P1  WASD move  ·  J light  K heavy  L block  I throw        P2  Arrows move  ·  Numpad 1 2 3 attack / block  ·  0 throw";
+  margin-top: 10px;
+  color: #596173;
+  font-size: clamp(9px, 1vw, 12px);
+  line-height: 1.4;
+  text-align: center;
+  letter-spacing: 0.035em;
+}
